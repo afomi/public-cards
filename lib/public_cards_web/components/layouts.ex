@@ -12,6 +12,11 @@ defmodule PublicCardsWeb.Layouts do
   embed_templates "layouts/*"
 
   @doc """
+  The Google Tag Manager container id, set in production only (config/prod.exs).
+  """
+  def gtm_id, do: Application.get_env(:public_cards, :gtm_id)
+
+  @doc """
   Renders your app layout.
 
   This function is typically invoked from every template,

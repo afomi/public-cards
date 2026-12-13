@@ -20,3 +20,7 @@ config :logger, level: :info
 
 # Runtime production configuration, including reading
 # of environment variables, is done on config/runtime.exs.
+
+# Google Tag Manager loads in production only (root layout), so dev and test
+# send it nothing.
+config :public_cards, gtm_id: "GTM-568B6ZSW"

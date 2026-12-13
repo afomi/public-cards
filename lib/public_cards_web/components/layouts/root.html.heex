@@ -29,6 +29,17 @@
         window.addEventListener("phx:set-theme", (e) => setTheme(e.target.dataset.phxTheme));
       })();
     </script>
+    <script
+      :if={gtm_id()}
+      async
+      src={"https://www.googletagmanager.com/gtm.js?id=#{gtm_id()}"}
+    >
+    </script>
+    <script :if={gtm_id()}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
   </head>
   <body class="bg-white text-slate-900 antialiased">
     {@inner_content}
